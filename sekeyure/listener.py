@@ -7,16 +7,20 @@ class Listener:
         self.events=[]
         self.position=0
         self.downs={}
-        self.ups=[]
-        self.holds=[]
         self.backspacepositions=[]
         self.listener=None
 
     def start(self):
         self.events=[]
         self.position=0
+        self.downs = {} 
+        self.backspacepositions = []
         self.listener=keyboard.Listener(on_press=self.onpress,on_release=self.onrelease)
-        self.listener.start()
+        self.listener.start() # Wait here until the listener is stopped 
+        self.listener.join()
+        return { "events": self.events, "final_length": self.position, 
+                "backspace_count": len(self.backspacepositions) }
+        
 
     def stop(self):
         if self.listener:
@@ -29,6 +33,10 @@ class Listener:
         })
     
     def onpress(self, key):
+
+        if key == keyboard.Key.enter:
+            self.listener.stop()
+            return
         ts = time.perf_counter()
 
         if key == keyboard.Key.backspace:
@@ -69,3 +77,6 @@ class Listener:
 # l.start()
 # time.sleep(8)
 # l.stop()
+
+
+

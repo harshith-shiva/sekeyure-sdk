@@ -11,7 +11,6 @@ class FeatureExtractor:
         N = raw_strokes['final_length']
 
         if N < 4:
-            # Too short to build a meaningful vector
             return {"vector": None, "length": N, "reason": "too_short"}
 
         raw_strokes['events'] = sorted(raw_strokes['events'], key=lambda e: e["position"])
@@ -40,9 +39,7 @@ class FeatureExtractor:
 
 l=Listener()
 print("Start typing...")
-l.start()
-time.sleep(5)
-data=l.stop()
+data=l.start()
 f=FeatureExtractor()
 print(f.extract(data))
 
