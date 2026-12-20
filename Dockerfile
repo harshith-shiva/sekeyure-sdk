@@ -17,7 +17,6 @@ RUN useradd --system app && mkdir /data && chown app /data
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
 ENV SEKEYURE_DATA_DIR=/data PORT=8000
-VOLUME /data
 EXPOSE 8000
 HEALTHCHECK CMD python -c "import os,urllib.request;urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/api/health')"
 ENTRYPOINT ["docker-entrypoint.sh"]
