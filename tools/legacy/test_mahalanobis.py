@@ -8,7 +8,7 @@ store_sample
 from profile import UserProfile
 from mahalanobis import MahalanobisDetector
 
-USER_ID = "test_user_001"
+USER_ID = "test_user_005"
 PASSWORD_LENGTH = 4
 ENROLLMENT_SAMPLES = 15
 

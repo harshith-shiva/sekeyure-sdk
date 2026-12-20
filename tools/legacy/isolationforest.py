@@ -129,7 +129,7 @@ class IsolationForestDetector:
 
 if __name__ == "__main__":
 
-    USER_ID = "test_user_001"
+    USER_ID = "test_user_005"
 
     detector = IsolationForestDetector(USER_ID)
 

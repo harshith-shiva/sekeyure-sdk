@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+node_modules/
+frontend/dist/
+*.db
+*.db-*
+.env
+.jwt_secret
+.pytest_cache/

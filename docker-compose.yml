@@ -1,0 +1,11 @@
+services:
+  sekeyure:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      SEKEYURE_DEMO_MODE: ${SEKEYURE_DEMO_MODE:-0}
+      SEKEYURE_JWT_SECRET: ${SEKEYURE_JWT_SECRET:-}
+    volumes: ["sekeyure-data:/data"]
+    restart: unless-stopped
+volumes:
+  sekeyure-data:

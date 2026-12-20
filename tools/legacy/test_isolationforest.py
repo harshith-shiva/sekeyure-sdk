@@ -3,7 +3,7 @@ from features import FeatureExtractor
 from isolationforest import IsolationForestDetector
 
 
-USER_ID = "test_user_001"
+USER_ID = "test_user_005"
 
 
 extractor = FeatureExtractor()

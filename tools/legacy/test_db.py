@@ -3,7 +3,7 @@ from database import init_db, create_user
 init_db()
 
 create_user(
-    "test_user_001",
+    "test_user_003",
     4
 )
 
